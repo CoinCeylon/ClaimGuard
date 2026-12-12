@@ -1,0 +1,88 @@
+// SPDX-License-Identifier: Apache-2.0
+// ClaimGuard LK: a shared duplicate-claim checker for insurers.
+// Only claim fingerprints (hashes) go on-chain. Raw claim details,
+// insurer secret keys and the pepper stay on the insurer's device.
+
+pragma language_version 0.28;
+
+import CompactStandardLibrary;
+
+// ---------- Public on-chain state ----------
+
+// Hash of the admin's public key. The admin may register insurers.
+export ledger admin: Bytes<32>;
+
+// Registered insurer public keys, stored in a Merkle tree.
+// submitClaim proves "I am in this tree" WITHOUT saying which leaf,
+// so the chain never learns which insurer filed which claim.
+export ledger insurers: HistoricMerkleTree<10, Bytes<32>>;
+
+// Every claim fingerprint seen so far.
+export ledger claims: Set<Bytes<32>>;
+
+// Simple public counters for a dashboard.
+export ledger totalChecks: Counter;
+export ledger duplicatesFound: Counter;
+
+// ---------- Private data supplied from the insurer's side ----------
+
+// Raw claim fields, already normalized by the app (uppercase, no spaces).
+export struct ClaimData {
+  vehicleNo: Bytes<16>;
+  incidentDate: Bytes<8>;   // YYYYMMDD
+  policeRef: Bytes<16>;
+  pepper: Bytes<32>;        // secret shared by registered insurers
+}
+
+witness secretKey(): Bytes<32>;
+witness claimData(): ClaimData;
+witness insurerPath(pk: Bytes<32>): MerkleTreePath<10, Bytes<32>>;
+
+// ---------- Helpers (pure: also callable from TypeScript without a proof) ----------
+
+// Public identity derived from a private key.
+export pure circuit publicKeyOf(sk: Bytes<32>): Bytes<32> {
+  return persistentHash<Vector<2, Bytes<32>>>([pad(32, "claimguard:insurer:"), sk]);
+}
+
+// The fingerprint: hash("claimguard:v1", hash(claim fields + pepper)).
+export pure circuit fingerprintOf(cd: ClaimData): Bytes<32> {
+  return persistentHash<Vector<2, Bytes<32>>>(
+    [pad(32, "claimguard:v1"), persistentHash<ClaimData>(cd)]);
+}
+
+// ---------- Setup ----------
+
+// The deployer passes the admin's public key (computed with publicKeyOf).
+constructor(adminKey: Bytes<32>) {
+  admin = disclose(adminKey);
+}
+
+// ---------- Circuits ----------
+
+export circuit registerInsurer(insurerKey: Bytes<32>): [] {
+  assert(publicKeyOf(secretKey()) == admin, "Only admin can register insurers");
+  insurers.insert(disclose(insurerKey));
+}
+
+// Returns true if this claim fingerprint already exists (possible duplicate).
+export circuit submitClaim(): Boolean {
+  // 1. Prove the caller is a registered insurer, without revealing which one.
+  const me = publicKeyOf(secretKey());
+  const path = insurerPath(me);
+  assert(path.leaf == me, "Path does not belong to caller");
+  assert(insurers.checkRoot(disclose(merkleTreePathRoot<10, Bytes<32>>(path))),
+         "Insurer not registered");
+
+  // 2. Build the fingerprint privately; only the hash becomes public.
+  const fingerprint = disclose(fingerprintOf(claimData()));
+  const isDuplicate = claims.member(fingerprint);
+
+  totalChecks.increment(1);
+  if (isDuplicate) {
+    duplicatesFound.increment(1);
+  } else {
+    claims.insert(fingerprint);
+  }
+  return isDuplicate;
+}

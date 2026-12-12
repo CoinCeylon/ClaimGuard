@@ -1,0 +1,17 @@
+{
+  "name": "claimguard-lk",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": { "node": ">=22.12" },
+  "workspaces": ["contract", "api", "ui"],
+  "scripts": {
+    "compact": "yarn workspace @claimguard/contract compact",
+    "compact:fast": "yarn workspace @claimguard/contract compact:fast",
+    "test": "yarn workspace @claimguard/api test && yarn workspace @claimguard/contract test",
+    "dev": "yarn workspace @claimguard/ui dev",
+    "build": "yarn workspace @claimguard/ui build"
+  },
+  "packageManager": "yarn@1.22.22"
+}

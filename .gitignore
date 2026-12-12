@@ -1,0 +1,25 @@
+# dependencies
+node_modules/
+.yarn/
+# build output
+dist/
+.vite/
+**/managed/
+*.tsbuildinfo
+# secrets: NEVER commit these
+.env
+.env.*
+!.env.example
+*.seed
+*.mnemonic
+*.key
+*.pem
+secrets/
+# local private state / level DBs
+midnight-level-db/
+*.ldb
+# OS / editor
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+*.log

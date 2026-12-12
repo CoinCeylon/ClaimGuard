@@ -1,0 +1,22 @@
+{
+  "name": "@claimguard/contract",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "main": "./src/index.ts",
+  "scripts": {
+    "compact": "compact compile src/claimguard.compact src/managed/claimguard",
+    "compact:fast": "compact compile --skip-zk src/claimguard.compact src/managed/claimguard",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@midnight-ntwrk/compact-runtime": "0.21.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vite": "7.1.12",
+    "vitest": "^4.1.0"
+  }
+}

@@ -1,0 +1,9 @@
+[
+  { "id": "CS-24017", "insurer": "ceylon-shield", "customer": "A. Perera (fictional)", "vehicleNo": "CAB 1234", "incidentDate": "2026-11-28", "policeRef": "KDY/2026/0451", "amount": "LKR 385,000", "status": "Received" },
+  { "id": "CS-24018", "insurer": "ceylon-shield", "customer": "N. Fernando (fictional)", "vehicleNo": "WP KX-7781", "incidentDate": "2026-11-30", "policeRef": "COL/2026/1187", "amount": "LKR 120,500", "status": "Received" },
+  { "id": "CS-24019", "insurer": "ceylon-shield", "customer": "R. Silva (fictional)", "vehicleNo": "SP CAD-4410", "incidentDate": "2026-12-01", "policeRef": "GAL/2026/0093", "amount": "LKR 640,000", "status": "Received" },
+  { "id": "IM-8812", "insurer": "island-mutual", "customer": "A. Perera (fictional)", "vehicleNo": "cab-1234", "incidentDate": "28/11/2026", "policeRef": "kdy 2026 0451", "amount": "LKR 402,000", "status": "Received" },
+  { "id": "IM-8813", "insurer": "island-mutual", "customer": "S. Jayasuriya (fictional)", "vehicleNo": "NW BHA-2290", "incidentDate": "2026-12-02", "policeRef": "KUR/2026/0310", "amount": "LKR 95,000", "status": "Received" },
+  { "id": "IM-8814", "insurer": "island-mutual", "customer": "K. Wickrama (fictional)", "vehicleNo": "WP KX-7781", "incidentDate": "2026-12-01", "policeRef": "COL/2026/1199", "amount": "LKR 210,000", "status": "Received" },
+  { "id": "LS-3301", "insurer": "lanka-secure", "customer": "M. Rajapaksha (fictional)", "vehicleNo": "SP CAD 4410", "incidentDate": "2026-12-01", "policeRef": "GAL-2026-0093", "amount": "LKR 655,000", "status": "Received" }
+]
