@@ -1,0 +1,46 @@
+{
+  "manifest-version": "1",
+  "compiler-version": "0.36.0",
+  "compiler-commit": "b5d9e4dfc532fe47011c4f6296e254f4853eb469",
+  "language-version": "0.28.0",
+  "runtime-version": "0.21.0",
+  "compiler": {
+    "type": "directory",
+    "contract-info.json": {
+      "type": "file",
+      "size": 5476,
+      "hash": "1832bc8c93672a6dede50ff3bb3350679b0d771bf50fd01962df02e1caf44016"
+    }
+  },
+  "contract": {
+    "type": "directory",
+    "index.d.ts": {
+      "type": "file",
+      "size": 3644,
+      "hash": "de9a414548bde5d97a490f0809f5cd73e623efdba0595b1556e693559898ff23"
+    },
+    "index.js": {
+      "type": "file",
+      "size": 66706,
+      "hash": "ac7ffb09bc6a4b211217f75301660b61e704726f9b9a472216a8850a62ce4ddc"
+    },
+    "index.js.map": {
+      "type": "file",
+      "size": 2407,
+      "hash": "a111896e2943ec4b9206bc3818f8c08c935da9b53a05233b6b9dfed39ffbc312"
+    }
+  },
+  "zkir": {
+    "type": "directory",
+    "registerInsurer.zkir": {
+      "type": "file",
+      "size": 3367,
+      "hash": "94bfc3c0274298ce656bedfaaf38bb51341d3c50118acdc333dc8fe463caf398"
+    },
+    "submitClaim.zkir": {
+      "type": "file",
+      "size": 11400,
+      "hash": "0f9522c14bd3e9fc2af20666ec66f99a08bbce2e37a3a2ddc6c77ca5ba89aad2"
+    }
+  }
+}

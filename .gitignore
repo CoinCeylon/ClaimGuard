@@ -4,7 +4,7 @@ node_modules/
 # build output
 dist/
 .vite/
-**/managed/
+contract/src/managed/*/keys/
 *.tsbuildinfo
 # secrets: NEVER commit these
 .env
