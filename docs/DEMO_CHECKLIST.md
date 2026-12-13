@@ -4,9 +4,9 @@
 - [ ] `yarn install && yarn compact:fast && yarn test` all green
 - [ ] `cp ui/.env.example ui/.env`, `VITE_BACKEND=simulator`
 - [ ] `yarn dev`, browser zoom 125%, one window
-- [ ] Admin → register Ceylon Shield + Island Mutual (leave Lanka Secure)
-- [ ] Follow README "Demo steps"
-- [ ] To restart: Admin → "Reset simulator"
+- [ ] Admin → **Reset simulator**, reload, then click **Set up demo** on camera (or before recording)
+- [ ] Follow README "Demo steps" / `docs/narration.md`
+- [ ] A reload keeps the demo state (saved in the browser); to restart use Admin → "Reset simulator"
 
 ## Midnight network demo (once P064 passes)
 - [ ] Docker running; proof server started with the tag in VERSIONS.md; `http://localhost:6300` reachable

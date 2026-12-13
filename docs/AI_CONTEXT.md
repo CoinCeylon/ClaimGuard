@@ -11,8 +11,8 @@
 
 **Fingerprint:** `persistentHash(["claimguard:v1", persistentHash(ClaimData{vehicleNo, incidentDate, policeRef, pepper})])`, computed by the contract's pure circuit `fingerprintOf`. Fields are normalized first by `api/src/normalize.ts`.
 
-**Current state (5 Dec 2026):**
-- `contract/src/claimguard.compact` compiles with compactc 0.36.0 / language 0.28. 8 simulator tests pass.
+**Current state (12 Dec 2026, v0.3.1):**
+- `contract/src/claimguard.compact` compiles with compactc 0.36.0 / language 0.28. 11 contract tests + 9 api tests pass.
 - Insurers are stored in `HistoricMerkleTree<10, Bytes<32>>`, not a `Set` (privacy improvement over the original plan). Admin key is a constructor argument.
 - `ui/` works end to end with the in-browser simulator backend. `ui/src/chain/midnight.ts` is a skeleton: see `docs/MIDNIGHT_WIRING.md`.
 

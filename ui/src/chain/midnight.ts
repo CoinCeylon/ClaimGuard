@@ -9,7 +9,7 @@
 // The UI only talks to the ClaimGuardBackend interface, so once this class works
 // you switch with VITE_BACKEND=midnight and nothing else in the UI changes.
 import type { ClaimData } from "../../../contract/src/managed/claimguard/contract/index.js";
-import type { ClaimGuardBackend, Insurer, PublicLedgerView } from "./types";
+import type { CallOptions, ClaimGuardBackend, Insurer, PublicLedgerView } from "./types";
 
 const notYet = (part: string) => new Error(`Midnight backend not wired yet (${part}). Use VITE_BACKEND=simulator or finish docs/MIDNIGHT_WIRING.md.`);
 
@@ -30,11 +30,11 @@ export class MidnightBackend implements ClaimGuardBackend {
   }
 
   // P056: submitCallTx(providers, { circuitId: "registerInsurer", args: [insurerPublicKey], ... })
-  async registerInsurer(_admin: Insurer, _insurerPublicKey: Uint8Array): Promise<void> { throw notYet("P056"); }
+  async registerInsurer(_admin: Insurer, _insurerPublicKey: Uint8Array, _opts?: CallOptions): Promise<void> { throw notYet("P056"); }
 
   // P058: write { secretKey, claim } into private state, then
   // P059: submitCallTx(providers, { circuitId: "submitClaim", args: [], ... }) and read the boolean result
-  async submitClaim(_insurer: Insurer, _claim: ClaimData): Promise<boolean> { throw notYet("P058/P059"); }
+  async submitClaim(_insurer: Insurer, _claim: ClaimData, _opts?: CallOptions): Promise<boolean> { throw notYet("P058/P059"); }
 
   // publicDataProvider.queryContractState(address) -> ledger(state.data)
   async readLedger(): Promise<PublicLedgerView> { throw notYet("P055"); }

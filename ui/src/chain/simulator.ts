@@ -8,7 +8,7 @@ import {
 import { Contract, ledger, type ClaimData } from "../../../contract/src/managed/claimguard/contract/index.js";
 import { witnesses, createPrivateState, type ClaimGuardPrivateState } from "../../../contract/src/witnesses.js";
 import { toHex } from "../../../contract/src/encode.js";
-import type { ClaimGuardBackend, Insurer, PublicLedgerView } from "./types";
+import type { CallOptions, ClaimGuardBackend, Insurer, PublicLedgerView } from "./types";
 
 const COIN_PK = "0".repeat(64);
 const delay = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -32,17 +32,29 @@ export class SimulatorBackend implements ClaimGuardBackend {
 
   private l() { return ledger(this.state as StateValue); }
 
-  async registerInsurer(admin: Insurer, insurerPublicKey: Uint8Array) {
-    await delay(600); // mimic proof time so the UI flow looks like the real thing
-    const r = await this.contract.impureCircuits.registerInsurer(this.ctx("registerInsurer", createPrivateState(admin.secretKey)), insurerPublicKey);
-    this.state = r.context.callContext.currentQueryContext.state;
+  // The waits only mimic real proof time so the demo flow looks like the network version.
+  // The stages are labelled as simulated in the UI.
+  private async stages(opts: CallOptions | undefined, waits: number[]) {
+    for (let i = 0; i < waits.length; i++) {
+      opts?.onStage?.(i);
+      if (!opts?.fast) await delay(waits[i]);
+    }
   }
 
-  async submitClaim(insurer: Insurer, claim: ClaimData) {
-    await delay(1200);
+  async registerInsurer(admin: Insurer, insurerPublicKey: Uint8Array, opts?: CallOptions) {
+    await this.stages(opts, [150, 150, 700]);
+    const r = await this.contract.impureCircuits.registerInsurer(this.ctx("registerInsurer", createPrivateState(admin.secretKey)), insurerPublicKey);
+    this.state = r.context.callContext.currentQueryContext.state;
+    opts?.onStage?.(3);
+  }
+
+  async submitClaim(insurer: Insurer, claim: ClaimData, opts?: CallOptions) {
+    await this.stages(opts, [300, 400, 1300]);
     const ps = { ...createPrivateState(insurer.secretKey), claim };
     const r = await this.contract.impureCircuits.submitClaim(this.ctx("submitClaim", ps));
     this.state = r.context.callContext.currentQueryContext.state;
+    opts?.onStage?.(3);
+    if (!opts?.fast) await delay(300);
     return r.result;
   }
 

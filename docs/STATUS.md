@@ -2,7 +2,7 @@
 
 `[x]` done in repo · `[~]` drafted / needs a team action · `[ ]` todo
 
-Last update: 5 Dec 2026 (repo bootstrap)
+Last update: 12 Dec 2026 (v0.3: UI fixes, CI, screenshots, narration)
 
 | Done | ID | Title | Owner | Depends | Est | Notes |
 |---|---|---|---|---|---|---|
@@ -94,7 +94,7 @@ Last update: 5 Dec 2026 (repo bootstrap)
 | [ ] | P086 | Code cleanup and comments | ALL | P072 | M |  |
 | [ ] | P087 | Verify license and repo hygiene | D | P072 | S |  |
 | [ ] | P088 | Peer review of all docs | ALL | P081, P083, P084, P085 | M |  |
-| [~] | P089 | Write the demo script | C | P072 | M | demo-script.md drafted |
+| [x] | P089 | Write the demo script | C | P072 | M | demo-script.md + narration.md written |
 | [~] | P090 | Outline the pitch deck | C | P081 | S | pitch-outline.md drafted |
 | [ ] | P091 | Build the slides | C | P090 | L |  |
 | [ ] | P092 | Rehearse the demo twice | ALL | P089, P072 | M |  |

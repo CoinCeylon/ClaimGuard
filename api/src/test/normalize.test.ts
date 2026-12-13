@@ -28,3 +28,29 @@ describe("readPepper (P045)", () => {
     expect(() => readPepper({})).toThrow(/missing/);
   });
 });
+
+import { validateClaimInput } from "../normalize.js";
+describe("validateClaimInput", () => {
+  it("reports per-field errors", () => {
+    expect(validateClaimInput({ vehicleNo: "CAB#1", incidentDate: "31/02/2026", policeRef: "" })).toEqual({
+      vehicleNo: expect.any(String), incidentDate: expect.any(String),
+    });
+    expect(validateClaimInput({ vehicleNo: "", incidentDate: "", policeRef: "" }, true)).toHaveProperty("policeRef");
+    expect(validateClaimInput({ vehicleNo: "CAB 1234", incidentDate: "2026-11-28", policeRef: "KDY/1" }, true)).toEqual({});
+  });
+});
+
+describe("bug-hunt regressions (v0.3.1)", () => {
+  it("rejects non-English police references instead of crashing later", () => {
+    expect(validateClaimInput({ vehicleNo: "CAB1234", incidentDate: "2026-11-28", policeRef: "කඩවතකඩවතකඩවත" })).toHaveProperty("policeRef");
+    expect(() => normalizeClaimInput({ vehicleNo: "CAB1234", incidentDate: "2026-11-28", policeRef: "කඩ12" })).toThrow();
+  });
+  it("treats full-width characters like normal ones", () => {
+    expect(normalizeClaimInput({ vehicleNo: "ＣＡＢ １２３４", incidentDate: "２０２６-11-28", policeRef: "KDY1" }).vehicleNo).toBe("CAB1234");
+  });
+  it("rejects future dates", () => {
+    const today = new Date(2026, 11, 12);
+    expect(normalizeDate("2026-12-12", today)).toBe("20261212");
+    expect(() => normalizeDate("2026-12-13", today)).toThrow(/future/);
+  });
+});

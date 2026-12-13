@@ -1,17 +1,24 @@
 {
   "name": "claimguard-lk",
-  "version": "0.2.0",
+  "version": "0.3.1",
   "private": true,
   "type": "module",
   "license": "Apache-2.0",
-  "engines": { "node": ">=22.12" },
-  "workspaces": ["contract", "api", "ui"],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "workspaces": [
+    "contract",
+    "api",
+    "ui"
+  ],
   "scripts": {
-    "compact": "yarn workspace @claimguard/contract compact",
-    "compact:fast": "yarn workspace @claimguard/contract compact:fast",
-    "test": "yarn workspace @claimguard/api test && yarn workspace @claimguard/contract test",
-    "dev": "yarn workspace @claimguard/ui dev",
-    "build": "yarn workspace @claimguard/ui build"
+    "test": "cd api && vitest run && cd ../contract && vitest run",
+    "dev": "cd ui && vite",
+    "build": "cd ui && tsc -p tsconfig.json --noEmit && vite build",
+    "preview": "cd ui && vite preview",
+    "compact": "cd contract && compact compile src/claimguard.compact src/managed/claimguard",
+    "compact:fast": "cd contract && compact compile --skip-zk src/claimguard.compact src/managed/claimguard"
   },
   "packageManager": "yarn@1.22.22"
 }

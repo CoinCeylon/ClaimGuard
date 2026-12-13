@@ -1,4 +1,6 @@
-# Demo video script, 3:30 (P089 draft, owner C)
+# Demo video script, 3:30 (P089, owner C)
+
+Word-for-word lines: see [narration.md](narration.md).
 
 | Time | Speaker | Screen | Say (summary, use your own words) |
 |---|---|---|---|
